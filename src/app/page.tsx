@@ -1,56 +1,37 @@
-import Image from "next/image";
-import { db } from "@/lib/db";
+import type { Metadata, Viewport } from "next";
+import { Archivo } from "next/font/google";
+import Landing from "@/components/landing/Landing";
 
-// Página inicial provisória: confirma que deploy e banco estão funcionando.
-// Substitua pelo conteúdo real do projeto.
+// O rodapé mostra o commit publicado (SOURCE_COMMIT), lido em runtime.
 export const dynamic = "force-dynamic";
 
-async function databaseIsUp() {
-  try {
-    await db.$queryRaw`SELECT 1`;
-    return true;
-  } catch {
-    return false;
-  }
-}
+const archivo = Archivo({
+  subsets: ["latin"],
+  axes: ["wdth"],
+  variable: "--font-archivo",
+  display: "swap",
+});
 
-export default async function Home() {
-  const dbUp = await databaseIsUp();
-  const appName = process.env.APP_NAME ?? "Nova aplicação";
+export const metadata: Metadata = {
+  title: "AUTMATER — Agentes de IA que trabalham por ti",
+  description:
+    "Automatiza processos, atendimento e tarefas repetitivas com agentes de IA criados à medida do teu negócio.",
+};
+
+// Só para esta página: o /relatorio continua com o viewport por omissão.
+// viewport-fit=cover deixa o laranja chegar à zona do notch; o menu compensa com safe-area.
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#ff6b00",
+};
+
+export default function Home() {
   const commit = process.env.SOURCE_COMMIT?.slice(0, 7);
-
   return (
-    <main>
-      <Image
-        className="logo"
-        src="/tgoo-logo.png"
-        alt="tgoo WORLDWIDE S.A."
-        width={338}
-        height={122}
-        priority
-      />
-      <h1>{appName}</h1>
-      <p className="lead">
-        A aplicação está no ar. Edite <code>src/app/page.tsx</code> e faça push na{" "}
-        <code>main</code> para publicar.
-      </p>
-
-      <dl>
-        <div>
-          <dt>Banco de dados</dt>
-          <dd data-ok={dbUp}>{dbUp ? "Conectado" : "Sem conexão — verifique o DATABASE_URL"}</dd>
-        </div>
-        {commit && (
-          <div>
-            <dt>Versão publicada</dt>
-            <dd>{commit}</dd>
-          </div>
-        )}
-      </dl>
-
-      <p style={{ marginTop: "2rem" }}>
-        <a href="/relatorio">Abrir relatório de faturação →</a>
-      </p>
-    </main>
+    <div className={archivo.variable}>
+      <Landing commit={commit} />
+    </div>
   );
 }
