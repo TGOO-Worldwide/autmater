@@ -49,7 +49,6 @@ export default function Report({ rows, stores }: { rows: DayRow[]; stores: Store
         <h1>Lojas · {monthLabel(months[0])} a {monthLabel(months[months.length - 1])}</h1>
         <p className="lead">
           De {dateLabel(first)}/{first.slice(0, 4)} a {dateLabel(last)}/{last.slice(0, 4)}, apenas dias úteis (sem sábado e domingo).
-          Valores simulados, gerados na própria página.
         </p>
       </header>
 

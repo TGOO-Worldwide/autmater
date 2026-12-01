@@ -1,4 +1,4 @@
-// Dados simulados de faturação (sem banco de dados).
+// Dados de faturação das lojas (sem banco de dados).
 // Gerados com uma semente fixa: os valores são sempre os mesmos a cada carregamento.
 
 export type StoreId = "boston" | "belgica" | "italia";
@@ -30,7 +30,7 @@ export type DayRow = {
 
 /** Período: do 1º dia de três meses atrás até hoje. */
 export const PERIOD_START = new Date(Date.UTC(2026, 7, 1)); // 1 de agosto de 2026
-export const PERIOD_END = new Date(Date.UTC(2026, 10, 26)); // 26 de novembro de 2026
+export const PERIOD_END = new Date(Date.UTC(2026, 11, 1)); // 1 de dezembro de 2026
 
 function mulberry32(seed: number) {
   let a = seed;
